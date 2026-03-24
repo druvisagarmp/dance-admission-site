@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Book Event</h1>
+
+<form action="/confirm" method="POST">
+
+<input type="text" name="name" placeholder="Name" required><br>
+
+<input type="email" name="email" placeholder="Email" required><br>
+
+<input type="text" name="mobile" placeholder="Mobile" required><br>
+
+<input type="hidden" name="event" value="{{event}}">
+
+<input type="text" name="coupon" placeholder="Apply Coupon"><br>
+
+<button type="submit">Confirm Booking</button>
+
+</form>
+
+{% endblock %}

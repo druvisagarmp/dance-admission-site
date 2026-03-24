@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div style="display:flex; gap:40px;">
+
+<div style="width:50%;">
+<h1>{{dance.name}}</h1>
+<p>{{dance.desc}}</p>
+</div>
+
+<div style="width:50%; text-align:center;">
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/Bharatanatyam.jpg" width="300">
+
+<h2>Fees: ₹1000/month</h2>
+
+<form action="/confirm" method="POST">
+
+<input type="text" name="name" placeholder="Your Name" required><br><br>
+
+<input type="email" name="email" placeholder="Email ID" required><br><br>
+
+<input type="text" name="mobile" placeholder="Mobile Number" required><br><br>
+
+<!-- hidden field -->
+<input type="hidden" name="event" value="{{dance.name}} Course">
+
+<button type="submit">Register</button>
+
+</form>
+</div>
+
+</div>
+
+{% endblock %}

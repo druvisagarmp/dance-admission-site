@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 style="text-align:center;">Dance Forms</h1>
+
+<div style="display:flex;flex-wrap:wrap;gap:30px;justify-content:center;">
+
+{% for key, d in dances.items() %}
+<div class="card">
+<img src="{{ url_for('static', filename='images/' + d.img) }}" width="100%">
+<h2>{{d.name}}</h2>
+<a href="/dance/{{key}}"><button>Explore</button></a>
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Upcoming Events</h1>
+
+<div style="display:flex;flex-wrap:wrap;gap:30px;justify-content:center;">
+
+{% for e in events %}
+<div class="card">
+
+<img src="{{ url_for('static', filename='images/' + e.img) }}">
+
+<h2>{{ e.name }}</h2>
+
+<p>Artist: {{ e.artist }}</p>
+
+<p>{{ e.date }} | {{ e.time }}</p>
+
+<p>Price: {{ e.price }}</p>
+
+<a href="/book/{{ e.id }}">
+<button>Book Now</button>
+</a>
+
+</div>
+{% endfor %}
+
+</div>
+
+{% endblock %}

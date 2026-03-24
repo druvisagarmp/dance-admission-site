@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Natyalaya</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(to right, black, #400000);
+    color: gold;
+}
+
+/* ===== FIXED HEADER ===== */
+.topbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: black;
+    padding: 10px 20px;
+    z-index: 1000;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* CENTER NAVIGATION */
+.nav-center {
+    flex: 1;
+    text-align: center;
+}
+
+.nav-center a {
+    margin: 0 20px;
+    color: gold;
+    font-size: 20px;
+    text-decoration: lightgoldenrodyellow;
+    font-weight: bold;
+}
+
+.nav-center a:hover {
+    color: red;
+}
+
+/* RIGHT CONTACT */
+.nav-right {
+    color: white;
+    font-size: 14px;
+    text-align: right;
+    line-height: 1.4;
+}
+
+/* CONTENT AREA */
+.container {
+    padding: 100px 40px 40px 40px; /* prevents overlap with fixed header */
+}
+
+/* CARD DESIGN */
+.card {
+    background: #111;
+    border-radius: 15px;
+    width: 260px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.9s;
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px gold;
+}
+
+/* BUTTON STYLE */
+button {
+    background: red;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: darkred;
+}
+
+/* INPUT FIELDS */
+input, select {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+/* HEADINGS */
+h1 {
+    font-size: 42px;
+    text-align: center;
+}
+
+h2 {
+    color: gold;
+}
+
+/* TEXT */
+p {
+    font-size: 18px;
+    color: white;
+    line-height: 1.6;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="topbar">
+
+    <!-- EMPTY LEFT SPACE -->
+    <div style="width:150px;"></div>
+
+    <!-- CENTER NAV -->
+    <div class="nav-center">
+        <a href="/">Home</a>
+        <a href="/dances">Dance Forms</a>
+        <a href="/events">Events</a>
+    </div>
+
+    <!-- RIGHT CONTACT -->
+    <div class="nav-right">
+        📍 T. Nagar, Chennai     <br>
+        📞 +91 98765 43210     
+    </div>
+
+</div>
+
+<!-- ===== PAGE CONTENT ===== -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>
